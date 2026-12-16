@@ -17,7 +17,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let profileNav = UINavigationController(rootViewController: LogInViewController())
         profileNav.tabBarItem = UITabBarItem(title: "Profile", image: UIImage(systemName: "person.crop.circle"), tag: 1)
 
-        tabBarController.viewControllers = [feedNav, profileNav]
+        let mapNav = UINavigationController(rootViewController: MapViewController())
+        mapNav.tabBarItem = UITabBarItem(title: "Карта", image: UIImage(systemName: "map"), tag: 2)
+        tabBarController.viewControllers = [feedNav, profileNav, mapNav]
 
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = tabBarController
