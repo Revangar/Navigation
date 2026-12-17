@@ -16,15 +16,15 @@ final class FeedModel {
         self.secretWord = normalizedSecretWord
         self.posts = [
             Post(
-                author: "Первый автор",
-                description: "Описание первого поста",
+                author: L10n.tr("feed.first_author"),
+                description: L10n.tr("feed.first_description"),
                 image: "post1",
                 likes: 100,
                 views: 150
             ),
             Post(
-                author: "Второй автор",
-                description: "Описание второго поста",
+                author: L10n.tr("feed.second_author"),
+                description: L10n.tr("feed.second_description"),
                 image: "post2",
                 likes: 200,
                 views: 250

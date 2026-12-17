@@ -10,13 +10,13 @@ enum RealmEncryptionKeyError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidStoredKey:
-            return "Ключ шифрования Realm в Keychain имеет неверный размер."
+            return L10n.tr("error.realm.key_size")
         case .secureRandomGenerationFailed(let status):
-            return "Не удалось создать криптографически стойкий ключ Realm (\(status))."
+            return L10n.format("error.realm.random", status)
         case .keychainFailure(let status):
-            return "Keychain недоступен для ключа Realm (\(status))."
+            return L10n.format("error.realm.keychain", status)
         case .missingKeyForExistingDatabase:
-            return "Зашифрованная база Realm существует, но её ключ отсутствует в Keychain. Создавать новый ключ нельзя: данные станут недоступны."
+            return L10n.tr("error.realm.no_key")
         }
     }
 }

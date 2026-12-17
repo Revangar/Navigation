@@ -7,7 +7,7 @@ final class InfoViewController: UIViewController {
 
     private let todoTitleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Todo title: загрузка…"
+        label.text = L10n.tr("info.todo_loading")
         label.font = .systemFont(ofSize: 17, weight: .semibold)
         label.numberOfLines = 0
         return label
@@ -15,7 +15,7 @@ final class InfoViewController: UIViewController {
 
     private let orbitalPeriodLabel: UILabel = {
         let label = UILabel()
-        label.text = "Tatooine orbital period: загрузка…"
+        label.text = L10n.tr("info.planet_loading")
         label.font = .systemFont(ofSize: 17, weight: .semibold)
         label.numberOfLines = 0
         return label
@@ -23,7 +23,7 @@ final class InfoViewController: UIViewController {
 
     private let residentsTitleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Жители Татуина: загрузка…"
+        label.text = L10n.tr("info.residents_loading")
         label.font = .systemFont(ofSize: 18, weight: .bold)
         return label
     }()
@@ -36,7 +36,7 @@ final class InfoViewController: UIViewController {
     }()
 
     private lazy var showAlertButton = CustomButton(
-        title: "Show Alert",
+        title: L10n.tr("action.info_alert"),
         titleColor: .systemBlue,
         backgroundColor: .clear,
         cornerRadius: 0
@@ -59,10 +59,10 @@ final class InfoViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Info"
+        title = L10n.tr("nav.info")
         view.backgroundColor = .systemBackground
         navigationItem.leftBarButtonItem = UIBarButtonItem(
-            title: "Close",
+            title: L10n.tr("action.close"),
             style: .plain,
             target: self,
             action: #selector(closeVC)
@@ -109,10 +109,10 @@ final class InfoViewController: UIViewController {
 
                 switch result {
                 case .success(let todo):
-                    self.todoTitleLabel.text = "Todo title: \(todo.title)"
+                    self.todoTitleLabel.text = L10n.format("info.todo.title", todo.title)
 
                 case .failure(let error):
-                    self.todoTitleLabel.text = "Todo error: \(error.localizedDescription)"
+                    self.todoTitleLabel.text = L10n.format("info.todo.error", error.localizedDescription)
                 }
             }
         }
@@ -125,14 +125,14 @@ final class InfoViewController: UIViewController {
             switch result {
             case .success(let planet):
                 DispatchQueue.main.async {
-                    self.orbitalPeriodLabel.text = "\(planet.name) orbital period: \(planet.orbitalPeriod) days"
+                    self.orbitalPeriodLabel.text = L10n.format("info.orbit", planet.name, planet.orbitalPeriod)
                 }
                 self.loadResidents(from: planet.residents)
 
             case .failure(let error):
                 DispatchQueue.main.async {
-                    self.orbitalPeriodLabel.text = "Planet error: \(error.localizedDescription)"
-                    self.residentsTitleLabel.text = "Жители Татуина: недоступны"
+                    self.orbitalPeriodLabel.text = L10n.format("info.planet.error", error.localizedDescription)
+                    self.residentsTitleLabel.text = L10n.tr("info.residents_unavailable")
                 }
             }
         }
@@ -146,12 +146,12 @@ final class InfoViewController: UIViewController {
                 switch result {
                 case .success(let residents):
                     self.residents = residents
-                    self.residentsTitleLabel.text = "Жители Татуина (\(residents.count))"
+                    self.residentsTitleLabel.text = L10n.format("info.residents.count", residents.count)
                     self.tableView.reloadData()
 
                 case .failure(let error):
                     self.residents = []
-                    self.residentsTitleLabel.text = "Residents error: \(error.localizedDescription)"
+                    self.residentsTitleLabel.text = L10n.format("info.residents.error", error.localizedDescription)
                     self.tableView.reloadData()
                 }
             }
@@ -164,13 +164,13 @@ final class InfoViewController: UIViewController {
 
     private func showAlert() {
         let alert = UIAlertController(
-            title: "Info",
-            message: "Здесь отображаются данные, загруженные через URLSessionDataTask.",
+            title: L10n.tr("nav.info"),
+            message: L10n.tr("info.alert_text"),
             preferredStyle: .alert
         )
 
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
+        alert.addAction(UIAlertAction(title: L10n.tr("action.cancel.en"), style: .cancel))
 
         present(alert, animated: true)
     }

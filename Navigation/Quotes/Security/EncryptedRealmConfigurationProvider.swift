@@ -8,9 +8,9 @@ enum EncryptedRealmError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingRealmLocation:
-            return "Не удалось определить путь к файлу Realm."
+            return L10n.tr("error.realm.location")
         case .copiedDataDoesNotMatch:
-            return "Проверка переноса Realm не пройдена. Исходная база сохранена."
+            return L10n.tr("error.realm.copy")
         }
     }
 }

@@ -55,7 +55,7 @@ class LogInViewController: UIViewController {
 
     private let emailTextField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Email"
+        textField.placeholder = L10n.tr("auth.email")
         textField.borderStyle = .none
         textField.backgroundColor = .clear
         textField.layer.cornerRadius = 0
@@ -80,7 +80,7 @@ class LogInViewController: UIViewController {
 
     private let passwordTextField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Password"
+        textField.placeholder = L10n.tr("auth.password")
         textField.borderStyle = .none
         textField.backgroundColor = .clear
         textField.layer.cornerRadius = 0
@@ -102,7 +102,7 @@ class LogInViewController: UIViewController {
     }()
 
     private lazy var logInButton = CustomButton(
-        title: "Log In",
+        title: L10n.tr("action.login"),
         titleColor: .white,
         backgroundColor: .systemBlue,
         cornerRadius: 10,
@@ -114,7 +114,7 @@ class LogInViewController: UIViewController {
     }
 
     private lazy var signUpButton = CustomButton(
-        title: "Sign Up",
+        title: L10n.tr("action.signup"),
         titleColor: .systemBlue,
         backgroundColor: .systemGray6,
         cornerRadius: 10,
@@ -339,11 +339,11 @@ class LogInViewController: UIViewController {
 
     private func showLoginError(_ error: Error) {
         let alert = UIAlertController(
-            title: "Ошибка авторизации",
+            title: L10n.tr("auth.error"),
             message: error.localizedDescription,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
         present(alert, animated: true)
     }
 

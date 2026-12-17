@@ -28,7 +28,7 @@ final class SettingsViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Настройки"
+        title = L10n.tr("nav.settings")
         tableView.register(
             UITableViewCell.self,
             forCellReuseIdentifier: "SettingsCell"
@@ -52,9 +52,9 @@ final class SettingsViewController: UITableViewController {
     ) -> String? {
         switch section {
         case 0:
-            return "Файлы"
+            return L10n.tr("nav.files")
         case 1:
-            return "Безопасность"
+            return L10n.tr("nav.security")
         default:
             return nil
         }
@@ -73,16 +73,16 @@ final class SettingsViewController: UITableViewController {
 
         switch indexPath.section {
         case 0:
-            configuration.text = "Сортировка"
+            configuration.text = L10n.tr("settings.sort")
             configuration.secondaryText = sortingSwitch.isOn
-                ? "По алфавиту"
-                : "В обратном порядке"
+                ? L10n.tr("settings.az")
+                : L10n.tr("settings.za")
             cell.accessoryView = sortingSwitch
             cell.accessoryType = .none
             cell.selectionStyle = .none
 
         case 1:
-            configuration.text = "Поменять пароль"
+            configuration.text = L10n.tr("action.change_password")
             configuration.secondaryText = nil
             cell.accessoryView = nil
             cell.accessoryType = .disclosureIndicator
@@ -119,10 +119,10 @@ final class SettingsViewController: UITableViewController {
         }
 
         var configuration = cell.defaultContentConfiguration()
-        configuration.text = "Сортировка"
+        configuration.text = L10n.tr("settings.sort")
         configuration.secondaryText = sortingSwitch.isOn
-            ? "По алфавиту"
-            : "В обратном порядке"
+            ? L10n.tr("settings.az")
+            : L10n.tr("settings.za")
         cell.contentConfiguration = configuration
     }
 }

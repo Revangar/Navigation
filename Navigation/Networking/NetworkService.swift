@@ -8,11 +8,11 @@ enum NetworkServiceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidResponse:
-            return "Сервер вернул некорректный ответ."
+            return L10n.tr("error.http_invalid")
         case .invalidStatusCode(let statusCode):
-            return "Сервер вернул HTTP-код \(statusCode)."
+            return L10n.format("error.http_status", statusCode)
         case .emptyData:
-            return "Сервер не вернул данные."
+            return L10n.tr("error.no_data")
         }
     }
 }

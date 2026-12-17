@@ -23,7 +23,7 @@ final class PhotosTableViewCell: UITableViewCell {
     
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Photos"
+        label.text = L10n.tr("nav.photos_short")
         label.font = .systemFont(ofSize: 24, weight: .bold)
         label.textColor = .black
         label.translatesAutoresizingMaskIntoConstraints = false

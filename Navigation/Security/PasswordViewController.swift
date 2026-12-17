@@ -10,20 +10,20 @@ final class PasswordViewController: UIViewController {
         var initialButtonTitle: String {
             switch self {
             case .unlock:
-                return "Введите пароль"
+                return L10n.tr("action.enter_password")
             case .create, .change:
-                return "Создать пароль"
+                return L10n.tr("action.create_password")
             }
         }
 
         var title: String {
             switch self {
             case .unlock:
-                return "Введите пароль"
+                return L10n.tr("action.enter_password")
             case .create:
-                return "Создание пароля"
+                return L10n.tr("auth.password_setup")
             case .change:
-                return "Поменять пароль"
+                return L10n.tr("action.change_password")
             }
         }
     }
@@ -46,7 +46,7 @@ final class PasswordViewController: UIViewController {
 
     private let passwordTextField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Пароль"
+        textField.placeholder = L10n.tr("auth.password.ru")
         textField.borderStyle = .roundedRect
         textField.isSecureTextEntry = true
         textField.textContentType = .password
@@ -163,7 +163,7 @@ final class PasswordViewController: UIViewController {
 
     private func unlock(with password: String) {
         guard passwordStorage.matches(password: password) else {
-            showError("Неверный пароль.")
+            showError(L10n.tr("auth.invalid_password"))
             passwordTextField.text = nil
             return
         }
@@ -174,20 +174,20 @@ final class PasswordViewController: UIViewController {
 
     private func createPassword(with password: String) {
         guard password.count >= 4 else {
-            showError("Пароль должен содержать минимум 4 символа.")
+            showError(L10n.tr("auth.min_length"))
             return
         }
 
         guard let firstPassword else {
             self.firstPassword = password
             passwordTextField.text = nil
-            instructionLabel.text = "Введите тот же пароль ещё раз."
-            setButtonTitle("Повторите пароль")
+            instructionLabel.text = L10n.tr("auth.enter_again")
+            setButtonTitle(L10n.tr("action.repeat_password"))
             return
         }
 
         guard firstPassword == password else {
-            showError("Пароли не совпадают. Попробуйте ещё раз.")
+            showError(L10n.tr("auth.mismatch"))
             resetState()
             return
         }
@@ -209,9 +209,9 @@ final class PasswordViewController: UIViewController {
 
         switch mode {
         case .unlock:
-            instructionLabel.text = "Введите сохранённый пароль."
+            instructionLabel.text = L10n.tr("auth.existing_prompt")
         case .create, .change:
-            instructionLabel.text = "Придумайте пароль минимум из 4 символов."
+            instructionLabel.text = L10n.tr("auth.new_prompt")
         }
     }
 
@@ -223,11 +223,11 @@ final class PasswordViewController: UIViewController {
 
     private func showError(_ message: String) {
         let alert = UIAlertController(
-            title: "Ошибка",
+            title: L10n.tr("error.generic"),
             message: message,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
         present(alert, animated: true)
     }
 }

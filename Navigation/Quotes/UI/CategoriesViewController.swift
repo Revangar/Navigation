@@ -19,7 +19,7 @@ final class CategoriesViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Категории"
+        title = L10n.tr("nav.categories")
         tableView.register(
             UITableViewCell.self,
             forCellReuseIdentifier: "CategoryCell"
@@ -48,7 +48,8 @@ final class CategoriesViewController: UITableViewController {
         )
 
         var configuration = cell.defaultContentConfiguration()
-        configuration.text = categories[indexPath.row]
+        configuration.text = categories[indexPath.row] == "без категории"
+            ? L10n.tr("quotes.no_category") : categories[indexPath.row]
         cell.contentConfiguration = configuration
         cell.accessoryType = .disclosureIndicator
 
@@ -76,7 +77,7 @@ final class CategoriesViewController: UITableViewController {
     private func updateEmptyState() {
         if categories.isEmpty {
             let label = UILabel()
-            label.text = "Категории появятся у сохранённых цитат"
+            label.text = L10n.tr("quotes.empty_categories")
             label.textAlignment = .center
             label.numberOfLines = 0
             label.textColor = .secondaryLabel
@@ -88,11 +89,11 @@ final class CategoriesViewController: UITableViewController {
 
     private func showError(_ error: Error) {
         let alert = UIAlertController(
-            title: "Ошибка Realm",
+            title: L10n.tr("error.realm"),
             message: error.localizedDescription,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
         present(alert, animated: true)
     }
 }

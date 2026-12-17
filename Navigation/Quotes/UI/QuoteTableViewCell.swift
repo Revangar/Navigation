@@ -67,8 +67,9 @@ final class QuoteTableViewCell: UITableViewCell {
         quoteLabel.text = quote.value
 
         let categoryText = quote.categories.isEmpty
-            ? "Без категории"
-            : quote.categories.joined(separator: ", ")
+            ? L10n.tr("quotes.no_category")
+            : quote.categories.map { $0 == "без категории"
+                ? L10n.tr("quotes.no_category") : $0 }.joined(separator: ", ")
 
         detailsLabel.text = [
             Self.dateFormatter.string(from: quote.loadedAt),

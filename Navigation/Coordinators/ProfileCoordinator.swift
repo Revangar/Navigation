@@ -37,7 +37,7 @@ final class ProfileCoordinator: Coordinator {
             login: email,
             fullName: displayName,
             avatar: avatar,
-            status: "Firebase user"
+            status: L10n.tr("profile.firebase")
         )
 
         let viewController = ProfileViewController(user: user)

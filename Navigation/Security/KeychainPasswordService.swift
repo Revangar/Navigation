@@ -14,9 +14,9 @@ enum KeychainPasswordError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .encodingFailed:
-            return "Не удалось подготовить пароль для сохранения."
+            return L10n.tr("error.keychain.encoding")
         case .unexpectedStatus(let status):
-            return "Ошибка Keychain: \(status)."
+            return L10n.format("error.keychain.status", status)
         }
     }
 }

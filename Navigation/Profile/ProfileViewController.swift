@@ -46,7 +46,7 @@ class ProfileViewController: UIViewController {
 #else
         view.backgroundColor = UIColor(red: 0.09, green: 0.14, blue: 0.28, alpha: 1.0)
 #endif
-        title = "Profile"
+        title = L10n.tr("nav.profile")
         setupTableView()
         setupConstraints()
     }

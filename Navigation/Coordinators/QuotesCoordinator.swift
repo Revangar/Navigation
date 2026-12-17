@@ -19,21 +19,21 @@ final class QuotesCoordinator: Coordinator {
     func start() {
         let randomNavigationController = UINavigationController()
         randomNavigationController.tabBarItem = UITabBarItem(
-            title: "Загрузить",
+            title: L10n.tr("action.load"),
             image: UIImage(systemName: "arrow.down.circle"),
             tag: 0
         )
 
         let quotesNavigationController = UINavigationController()
         quotesNavigationController.tabBarItem = UITabBarItem(
-            title: "Цитаты",
+            title: L10n.tr("nav.quotes"),
             image: UIImage(systemName: "quote.bubble"),
             tag: 1
         )
 
         let categoriesNavigationController = UINavigationController()
         categoriesNavigationController.tabBarItem = UITabBarItem(
-            title: "Категории",
+            title: L10n.tr("nav.categories"),
             image: UIImage(systemName: "square.grid.2x2"),
             tag: 2
         )

@@ -22,7 +22,7 @@ enum DocumentsStorageError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .documentsDirectoryUnavailable:
-            return "Не удалось получить доступ к директории Documents."
+            return L10n.tr("error.directory")
         }
     }
 }

@@ -17,7 +17,7 @@ final class QuotesListViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Все цитаты"
+        title = L10n.tr("nav.all_quotes")
         tableView.register(
             QuoteTableViewCell.self,
             forCellReuseIdentifier: QuoteTableViewCell.reuseIdentifier
@@ -66,7 +66,7 @@ final class QuotesListViewController: UITableViewController {
     private func updateEmptyState() {
         if quotes.isEmpty {
             let label = UILabel()
-            label.text = "Пока нет сохранённых цитат"
+            label.text = L10n.tr("quotes.empty")
             label.textAlignment = .center
             label.textColor = .secondaryLabel
             tableView.backgroundView = label
@@ -77,11 +77,11 @@ final class QuotesListViewController: UITableViewController {
 
     private func showError(_ error: Error) {
         let alert = UIAlertController(
-            title: "Ошибка Realm",
+            title: L10n.tr("error.realm"),
             message: error.localizedDescription,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
         present(alert, animated: true)
     }
 }

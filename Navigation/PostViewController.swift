@@ -25,7 +25,7 @@ final class PostViewController: UIViewController {
         view.backgroundColor = .systemYellow
 
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "Info",
+            title: L10n.tr("nav.info"),
             style: .plain,
             target: self,
             action: #selector(showInfo)

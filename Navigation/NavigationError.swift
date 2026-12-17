@@ -11,17 +11,17 @@ enum NavigationError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .emptyLogin:
-            return "Введите email."
+            return L10n.tr("auth.enter_email")
         case .emptyPassword:
-            return "Введите пароль."
+            return L10n.tr("auth.enter_password_error")
         case .authenticationUnavailable:
-            return "Сервис авторизации временно недоступен."
+            return L10n.tr("auth.unavailable")
         case .invalidCredentials:
-            return "Неверный email или пароль."
+            return L10n.tr("auth.invalid_credentials")
         case .userNotFound(let login):
-            return "Пользователь \(login) не найден."
+            return L10n.format("auth.user_not_found", login)
         case .invalidPostIndex:
-            return "Не удалось открыть выбранный пост."
+            return L10n.tr("error.empty_post")
         }
     }
 }

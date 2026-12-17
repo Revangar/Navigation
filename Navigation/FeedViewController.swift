@@ -34,7 +34,7 @@ final class FeedViewController: UIViewController {
 
     private let sessionTimerLabel: UILabel = {
         let label = UILabel()
-        label.text = "Время в ленте: 00:00"
+        label.text = L10n.tr("feed.elapsed_zero")
         label.textAlignment = .center
         label.font = .monospacedDigitSystemFont(ofSize: 17, weight: .semibold)
         label.textColor = .label
@@ -43,7 +43,7 @@ final class FeedViewController: UIViewController {
 
     private let breakReminderLabel: UILabel = {
         let label = UILabel()
-        label.text = "Пора сделать короткий перерыв для глаз 👀"
+        label.text = L10n.tr("feed.break")
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 15, weight: .medium)
@@ -53,7 +53,7 @@ final class FeedViewController: UIViewController {
     }()
 
     private lazy var firstPostButton = CustomButton(
-        title: "Открыть первый пост",
+        title: L10n.tr("action.first_post"),
         backgroundColor: .systemBlue,
         cornerRadius: 8
     ) { [weak self] in
@@ -61,7 +61,7 @@ final class FeedViewController: UIViewController {
     }
 
     private lazy var secondPostButton = CustomButton(
-        title: "Открыть второй пост",
+        title: L10n.tr("action.second_post"),
         backgroundColor: .systemGreen,
         cornerRadius: 8
     ) { [weak self] in
@@ -70,7 +70,7 @@ final class FeedViewController: UIViewController {
 
     private let guessTextField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Введите секретное слово"
+        textField.placeholder = L10n.tr("feed.secret_placeholder")
         textField.borderStyle = .roundedRect
         textField.autocapitalizationType = .none
         textField.autocorrectionType = .no
@@ -80,7 +80,7 @@ final class FeedViewController: UIViewController {
     }()
 
     private lazy var checkGuessButton = CustomButton(
-        title: "Проверить слово",
+        title: L10n.tr("action.check_word"),
         backgroundColor: .systemIndigo
     ) { [weak self] in
         self?.viewModel.checkGuess(self?.guessTextField.text)
@@ -193,7 +193,7 @@ final class FeedViewController: UIViewController {
         let minutes = elapsedSeconds / 60
         let seconds = elapsedSeconds % 60
         sessionTimerLabel.text = String(
-            format: "Время в ленте: %02d:%02d",
+            format: L10n.tr("feed.elapsed.format"),
             minutes,
             seconds
         )
@@ -209,16 +209,16 @@ final class FeedViewController: UIViewController {
     private func render(_ state: FeedViewModel.GuessState) {
         switch state {
         case .idle:
-            resultLabel.text = "Введите слово для проверки"
+            resultLabel.text = L10n.tr("feed.enter_for_check")
             resultLabel.textColor = .secondaryLabel
         case .empty:
-            resultLabel.text = "Введите слово"
+            resultLabel.text = L10n.tr("feed.enter_word")
             resultLabel.textColor = .secondaryLabel
         case .correct:
-            resultLabel.text = "Верно"
+            resultLabel.text = L10n.tr("feed.correct")
             resultLabel.textColor = .systemGreen
         case .incorrect:
-            resultLabel.text = "Неверно"
+            resultLabel.text = L10n.tr("feed.incorrect")
             resultLabel.textColor = .systemRed
         }
     }
