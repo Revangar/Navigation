@@ -22,7 +22,7 @@ final class CategoryQuotesViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = category
+        title = category == "без категории" ? L10n.tr("quotes.no_category") : category
         tableView.register(
             QuoteTableViewCell.self,
             forCellReuseIdentifier: QuoteTableViewCell.reuseIdentifier
@@ -61,11 +61,11 @@ final class CategoryQuotesViewController: UITableViewController {
             tableView.reloadData()
         } catch {
             let alert = UIAlertController(
-                title: "Ошибка Realm",
+                title: L10n.tr("error.realm"),
                 message: error.localizedDescription,
                 preferredStyle: .alert
             )
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
             present(alert, animated: true)
         }
     }

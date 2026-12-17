@@ -11,9 +11,9 @@ enum ChuckNorrisAPIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidResponse:
-            return "Сервер вернул некорректный ответ."
+            return L10n.tr("error.http_invalid")
         case .unexpectedStatusCode(let code):
-            return "Сервер вернул HTTP \(code)."
+            return L10n.format("error.http", code)
         }
     }
 }

@@ -47,7 +47,7 @@ final class PhotosViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Photo Gallery"
+        title = L10n.tr("nav.photos")
         photos = sourcePhotos
         setupCollectionView()
         runBenchmarks()

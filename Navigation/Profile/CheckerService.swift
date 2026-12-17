@@ -22,7 +22,7 @@ enum CheckerServiceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .firebaseNotConfigured:
-            return "Firebase не настроен. Добавьте GoogleService-Info.plist в target приложения."
+            return L10n.tr("auth.firebase_not_configured")
         }
     }
 }

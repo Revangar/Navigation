@@ -13,7 +13,7 @@ final class AudioRecorderViewController: UIViewController {
 
     private let instructionLabel: UILabel = {
         let label = UILabel()
-        label.text = "Запишите фразу:\n«Поздравляем, вы завершили модуль промышленной разработки!»"
+        label.text = L10n.tr("media.record.prompt")
         label.numberOfLines = 0
         label.textAlignment = .center
         label.font = .systemFont(ofSize: 18, weight: .semibold)
@@ -22,7 +22,7 @@ final class AudioRecorderViewController: UIViewController {
 
     private let statusLabel: UILabel = {
         let label = UILabel()
-        label.text = "Готово к записи"
+        label.text = L10n.tr("record.ready")
         label.numberOfLines = 0
         label.textAlignment = .center
         label.textColor = .secondaryLabel
@@ -30,14 +30,14 @@ final class AudioRecorderViewController: UIViewController {
     }()
 
     private lazy var recordButton = CustomButton(
-        title: "Запись",
+        title: L10n.tr("action.record"),
         backgroundColor: .systemRed
     ) { [weak self] in
         self?.recordButtonTapped()
     }
 
     private lazy var playbackButton = CustomButton(
-        title: "Воспроизведение",
+        title: L10n.tr("action.playback"),
         backgroundColor: .systemBlue
     ) { [weak self] in
         self?.playRecording()
@@ -150,31 +150,31 @@ final class AudioRecorderViewController: UIViewController {
             recorder.record()
             audioRecorder = recorder
 
-            recordButton.setTitle("Стоп записи", for: .normal)
+            recordButton.setTitle(L10n.tr("action.stop_recording"), for: .normal)
             recordButton.backgroundColor = .systemOrange
             playbackButton.isEnabled = false
             playbackButton.alpha = 0.45
-            statusLabel.text = "Идёт запись…"
+            statusLabel.text = L10n.tr("record.recording")
         } catch {
-            statusLabel.text = "Не удалось начать запись: \(error.localizedDescription)"
+            statusLabel.text = L10n.format("media.record.start_error", error.localizedDescription)
         }
     }
 
     private func stopRecording() {
         audioRecorder?.stop()
         audioRecorder = nil
-        recordButton.setTitle("Запись", for: .normal)
+        recordButton.setTitle(L10n.tr("action.record"), for: .normal)
         recordButton.backgroundColor = .systemRed
 
         let exists = FileManager.default.fileExists(atPath: recordingURL.path)
         playbackButton.isEnabled = exists
         playbackButton.alpha = exists ? 1 : 0.45
-        statusLabel.text = exists ? "Запись сохранена" : "Файл записи не создан"
+        statusLabel.text = exists ? L10n.tr("record.saved") : L10n.tr("record.missing")
     }
 
     private func playRecording() {
         guard FileManager.default.fileExists(atPath: recordingURL.path) else {
-            statusLabel.text = "Сначала сделайте запись"
+            statusLabel.text = L10n.tr("record.do_first")
             return
         }
 
@@ -190,20 +190,20 @@ final class AudioRecorderViewController: UIViewController {
             player.prepareToPlay()
             player.play()
             audioPlayer = player
-            statusLabel.text = "Воспроизведение записи"
+            statusLabel.text = L10n.tr("record.playing")
         } catch {
-            statusLabel.text = "Не удалось воспроизвести запись: \(error.localizedDescription)"
+            statusLabel.text = L10n.format("media.record.play_error", error.localizedDescription)
         }
     }
 
     private func presentMicrophoneDeniedAlert() {
         let alert = UIAlertController(
-            title: "Нет доступа к микрофону",
-            message: "Разрешите доступ к микрофону в настройках, чтобы записать аудио.",
+            title: L10n.tr("record.no_permission"),
+            message: L10n.tr("record.permission_message"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Отмена", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Настройки", style: .default) { _ in
+        alert.addAction(UIAlertAction(title: L10n.tr("action.cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: L10n.tr("nav.settings"), style: .default) { _ in
             guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
             UIApplication.shared.open(url)
         })
@@ -214,13 +214,13 @@ final class AudioRecorderViewController: UIViewController {
 extension AudioRecorderViewController: AVAudioRecorderDelegate {
     func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {
         if !flag {
-            statusLabel.text = "Запись завершилась с ошибкой"
+            statusLabel.text = L10n.tr("record.failed")
         }
     }
 }
 
 extension AudioRecorderViewController: AVAudioPlayerDelegate {
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        statusLabel.text = flag ? "Воспроизведение завершено" : "Воспроизведение прервано"
+        statusLabel.text = flag ? L10n.tr("record.finished") : L10n.tr("media.interrupted")
     }
 }

@@ -11,9 +11,9 @@ final class PostsListViewController: UITableViewController {
         var title: String {
             switch self {
             case .feed:
-                return "Лента"
+                return L10n.tr("nav.feed")
             case .favorites:
-                return "Избранное"
+                return L10n.tr("nav.favorites")
             }
         }
     }
@@ -114,7 +114,7 @@ final class PostsListViewController: UITableViewController {
 
         let deleteAction = UIContextualAction(
             style: .destructive,
-            title: "Удалить"
+            title: L10n.tr("action.delete")
         ) { [weak self] _, _, completion in
             guard let self else {
                 completion(false)
@@ -197,13 +197,13 @@ final class PostsListViewController: UITableViewController {
 
     private func configureFavoritesNavigation() {
         let search = UIBarButtonItem(
-            title: "Поиск",
+            title: L10n.tr("action.search"),
             style: .plain,
             target: self,
             action: #selector(searchAuthorTapped)
         )
         let reset = UIBarButtonItem(
-            title: "Сброс",
+            title: L10n.tr("action.reset"),
             style: .plain,
             target: self,
             action: #selector(resetAuthorTapped)
@@ -214,13 +214,13 @@ final class PostsListViewController: UITableViewController {
 
     @objc private func searchAuthorTapped() {
         let alert = UIAlertController(
-            title: "Поиск по автору",
-            message: "Введите часть имени автора публикации.",
+            title: L10n.tr("favorites.author_search"),
+            message: L10n.tr("favorites.search_prompt"),
             preferredStyle: .alert
         )
 
         alert.addTextField { [selectedAuthor] textField in
-            textField.placeholder = "Часть имени автора"
+            textField.placeholder = L10n.tr("favorites.author_placeholder")
             textField.text = selectedAuthor
             textField.autocorrectionType = .no
             textField.autocapitalizationType = .none
@@ -228,10 +228,10 @@ final class PostsListViewController: UITableViewController {
         }
 
         alert.addAction(
-            UIAlertAction(title: "Отмена", style: .cancel)
+            UIAlertAction(title: L10n.tr("action.cancel"), style: .cancel)
         )
         alert.addAction(
-            UIAlertAction(title: "Применить", style: .default) { [weak self, weak alert] _ in
+            UIAlertAction(title: L10n.tr("action.apply"), style: .default) { [weak self, weak alert] _ in
                 guard let self else { return }
 
                 let author = alert?.textFields?.first?.text?
@@ -265,14 +265,14 @@ final class PostsListViewController: UITableViewController {
             switch result {
             case .success(.saved):
                 self.showMessage(
-                    title: "Сохранено",
-                    message: "Пост добавлен в избранное."
+                    title: L10n.tr("favorites.saved"),
+                    message: L10n.tr("favorites.saved_message")
                 )
 
             case .success(.alreadySaved):
                 self.showMessage(
-                    title: "Уже сохранено",
-                    message: "Этот пост уже есть в избранном."
+                    title: L10n.tr("favorites.already_saved"),
+                    message: L10n.tr("favorites.already_message")
                 )
 
             case .failure(let error):
@@ -292,8 +292,8 @@ final class PostsListViewController: UITableViewController {
 
         let label = UILabel()
         label.text = selectedAuthor == nil
-            ? "Пока нет понравившихся постов"
-            : "Для выбранного автора постов не найдено"
+            ? L10n.tr("favorites.empty")
+            : L10n.tr("favorites.no_author")
         label.textAlignment = .center
         label.textColor = .secondaryLabel
         label.numberOfLines = 0
@@ -306,13 +306,13 @@ final class PostsListViewController: UITableViewController {
             message: message,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
         present(alert, animated: true)
     }
 
     private func showError(_ error: Error) {
         showMessage(
-            title: "Ошибка Core Data",
+            title: L10n.tr("error.core_data"),
             message: error.localizedDescription
         )
     }

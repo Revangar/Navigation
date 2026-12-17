@@ -12,9 +12,9 @@ final class TestUserService: UserService {
         let avatar = UIImage(named: "photo1") ?? UIImage(named: "avatar") ?? UIImage()
         self.user = User(
             login: "test",
-            fullName: "Test User",
+            fullName: L10n.tr("profile.test_user"),
             avatar: avatar,
-            status: "Debug profile"
+            status: L10n.tr("profile.debug")
         )
     }
 }

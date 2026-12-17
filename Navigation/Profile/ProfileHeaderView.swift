@@ -22,7 +22,7 @@ final class ProfileHeaderView: UIView {
 
     private let fullNameLabel: UILabel = {
         let label = UILabel()
-        label.text = "Hipster Cat"
+        label.text = L10n.tr("profile.name")
         label.font = .systemFont(ofSize: 18, weight: .bold)
         label.textColor = .black
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -31,7 +31,7 @@ final class ProfileHeaderView: UIView {
 
     private let statusLabel: UILabel = {
         let label = UILabel()
-        label.text = "Waiting for something..."
+        label.text = L10n.tr("profile.status_waiting")
         label.font = .systemFont(ofSize: 14, weight: .regular)
         label.textColor = .gray
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -40,7 +40,7 @@ final class ProfileHeaderView: UIView {
 
     private let statusTextField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Set your status.."
+        textField.placeholder = L10n.tr("profile.set_status_placeholder")
         textField.font = .systemFont(ofSize: 15, weight: .regular)
         textField.textColor = .black
         textField.backgroundColor = .white
@@ -55,7 +55,7 @@ final class ProfileHeaderView: UIView {
 
     private lazy var actionButton: CustomButton = {
         let button = CustomButton(
-            title: "Set status",
+            title: L10n.tr("action.set_status"),
             titleColor: .white,
             backgroundColor: .systemBlue,
             cornerRadius: 12

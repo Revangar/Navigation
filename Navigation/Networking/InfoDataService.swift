@@ -6,7 +6,7 @@ enum InfoDataServiceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL(let value):
-            return "Некорректный URL: \(value)"
+            return L10n.format("error.invalid_url", value)
         }
     }
 }

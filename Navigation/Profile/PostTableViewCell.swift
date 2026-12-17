@@ -105,8 +105,8 @@ class PostTableViewCell: UITableViewCell {
     func configure(with post: Post) {
         authorLabel.text = post.author
         descriptionLabel.text = post.description
-        likesLabel.text = "Likes: \(post.likes)"
-        viewsLabel.text = "Views: \(post.views)"
+        likesLabel.text = L10n.likes(post.likes)
+        viewsLabel.text = L10n.views(post.views)
         
         // Загружаем изображение
         if let image = UIImage(named: post.image) {
@@ -126,8 +126,8 @@ class PostTableViewCell: UITableViewCell {
             UIColor.systemGray4.setFill()
             context.fill(CGRect(origin: .zero, size: size))
             
-            // Добавляем текст "No Image"
-            let text = "No Image"
+            // Добавляем текст L10n.tr("photos.no_image")
+            let text = L10n.tr("photos.no_image")
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: UIFont.systemFont(ofSize: 16, weight: .medium),
                 .foregroundColor: UIColor.systemGray2

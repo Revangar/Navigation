@@ -6,7 +6,7 @@ enum InfoModelError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidTodoJSON:
-            return "Не удалось преобразовать JSON задачи в модель Todo."
+            return L10n.tr("error.json")
         }
     }
 }

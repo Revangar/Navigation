@@ -8,7 +8,7 @@ final class RandomQuoteViewController: UIViewController {
 
     private let quoteLabel: UILabel = {
         let label = UILabel()
-        label.text = "Нажмите «Загрузить», чтобы получить случайную цитату."
+        label.text = L10n.tr("quotes.prompt")
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 20, weight: .medium)
@@ -44,7 +44,7 @@ final class RandomQuoteViewController: UIViewController {
 
     private lazy var loadButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
-        configuration.title = "Загрузить"
+        configuration.title = L10n.tr("action.load")
         configuration.cornerStyle = .medium
 
         let button = UIButton(configuration: configuration)
@@ -73,7 +73,7 @@ final class RandomQuoteViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Случайная"
+        title = L10n.tr("nav.random")
         view.backgroundColor = .systemBackground
 
         view.addSubview(quoteLabel)
@@ -177,11 +177,11 @@ final class RandomQuoteViewController: UIViewController {
 
                 switch saveResult {
                 case .saved:
-                    self.statusLabel.text = "Сохранено в Realm"
+                    self.statusLabel.text = L10n.tr("quotes.saved")
                     self.statusLabel.textColor = .systemGreen
 
                 case .duplicate:
-                    self.statusLabel.text = "Такая цитата уже сохранена"
+                    self.statusLabel.text = L10n.tr("quotes.duplicate")
                     self.statusLabel.textColor = .systemOrange
                 }
             } catch is CancellationError {
@@ -199,8 +199,8 @@ final class RandomQuoteViewController: UIViewController {
     private func show(_ quote: ChuckNorrisQuoteDTO) {
         quoteLabel.text = quote.value
         categoryLabel.text = quote.categories.isEmpty
-            ? "Категория: отсутствует"
-            : "Категория: " + quote.categories.joined(separator: ", ")
+            ? L10n.tr("quotes.category_none")
+            : L10n.format("quotes.category", quote.categories.joined(separator: ", "))
     }
 
     private func setLoading(_ isLoading: Bool) {

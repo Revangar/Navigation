@@ -21,7 +21,7 @@ final class DocumentsViewController: UIViewController {
 
     private let emptyLabel: UILabel = {
         let label = UILabel()
-        label.text = "Documents пуст"
+        label.text = L10n.tr("documents.empty")
         label.textAlignment = .center
         label.textColor = .secondaryLabel
         label.font = .systemFont(ofSize: 17)
@@ -45,11 +45,11 @@ final class DocumentsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Documents"
+        title = L10n.tr("nav.documents")
         view.backgroundColor = .systemBackground
 
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "Добавить фотографию",
+            title: L10n.tr("action.add_photo"),
             style: .plain,
             target: self,
             action: #selector(addPhotoButtonTapped)
@@ -137,11 +137,11 @@ final class DocumentsViewController: UIViewController {
             guard let self else { return }
 
             let alert = UIAlertController(
-                title: "Ошибка",
+                title: L10n.tr("error.generic"),
                 message: error.localizedDescription,
                 preferredStyle: .alert
             )
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
 
             if self.presentedViewController == nil {
                 self.present(alert, animated: true)
@@ -189,7 +189,7 @@ extension DocumentsViewController: UITableViewDelegate {
     ) -> UISwipeActionsConfiguration? {
         let deleteAction = UIContextualAction(
             style: .destructive,
-            title: "Удалить"
+            title: L10n.tr("action.delete")
         ) { [weak self] _, _, completion in
             guard let self else {
                 completion(false)

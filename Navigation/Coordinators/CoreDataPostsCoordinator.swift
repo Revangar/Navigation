@@ -14,13 +14,13 @@ final class CoreDataPostsCoordinator: Coordinator {
 
     func start() {
         feedNavigationController.tabBarItem = UITabBarItem(
-            title: "Лента",
+            title: L10n.tr("nav.feed"),
             image: UIImage(systemName: "list.bullet.rectangle"),
             tag: 0
         )
 
         favoritesNavigationController.tabBarItem = UITabBarItem(
-            title: "Избранное",
+            title: L10n.tr("nav.favorites"),
             image: UIImage(systemName: "heart.fill"),
             tag: 2
         )
