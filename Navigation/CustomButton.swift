@@ -8,8 +8,8 @@ final class CustomButton: UIButton {
 
     init(
         title: String? = nil,
-        titleColor: UIColor = .white,
-        backgroundColor: UIColor = .systemBlue,
+        titleColor: UIColor = AppTheme.Color.buttonTitle,
+        backgroundColor: UIColor = AppTheme.Color.primaryButton,
         cornerRadius: CGFloat = 10,
         font: UIFont = .systemFont(ofSize: 16, weight: .medium),
         backgroundImage: UIImage? = nil,

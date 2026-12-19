@@ -15,8 +15,8 @@ class ProfileViewController: UIViewController {
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.separatorStyle = .singleLine
         tableView.separatorInset = .zero
-        tableView.separatorColor = .systemGray4
-        tableView.backgroundColor = .systemGray5
+        tableView.separatorColor = AppTheme.Color.separator
+        tableView.backgroundColor = AppTheme.Color.background
         return tableView
     }()
 
@@ -41,14 +41,24 @@ class ProfileViewController: UIViewController {
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-#if DEBUG
-        view.backgroundColor = .systemBackground
-#else
-        view.backgroundColor = UIColor(red: 0.09, green: 0.14, blue: 0.28, alpha: 1.0)
-#endif
         title = L10n.tr("nav.profile")
         setupTableView()
         setupConstraints()
+        applyTheme()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    private func applyTheme() {
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
+        tableView.separatorColor = AppTheme.Color.separator
+        ThemeManager.shared.refreshTheme(in: view)
     }
 
     // MARK: - Setup
@@ -157,7 +167,7 @@ extension ProfileViewController: ProfileHeaderViewDelegate {
         avatarSnapshot = snapshot
 
         let overlay = UIView(frame: view.bounds)
-        overlay.backgroundColor = UIColor.black.withAlphaComponent(0.6)
+        overlay.backgroundColor = AppTheme.Color.overlay
         overlay.alpha = 0
         view.insertSubview(overlay, belowSubview: snapshot)
         overlayView = overlay
@@ -166,7 +176,7 @@ extension ProfileViewController: ProfileHeaderViewDelegate {
             backgroundColor: .clear,
             cornerRadius: 0,
             image: UIImage(systemName: "xmark.circle.fill"),
-            tintColor: .white
+            tintColor: AppTheme.Color.textOnMedia
         ) { [weak self] in
             self?.dismissAvatarFullscreen()
         }

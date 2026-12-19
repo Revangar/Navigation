@@ -34,7 +34,9 @@ final class YouTubeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = L10n.tr("nav.youtube")
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
+        tableView.separatorColor = AppTheme.Color.separator
 
         tableView.dataSource = self
         tableView.delegate = self

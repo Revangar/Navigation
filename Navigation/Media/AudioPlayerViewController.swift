@@ -31,21 +31,21 @@ final class AudioPlayerViewController: UIViewController {
     private let stateLabel: UILabel = {
         let label = UILabel()
         label.textAlignment = .center
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         label.font = .systemFont(ofSize: 15)
         return label
     }()
 
     private lazy var playPauseButton = CustomButton(
         title: L10n.tr("action.play"),
-        backgroundColor: .systemGreen
+        backgroundColor: AppTheme.Color.positiveButton
     ) { [weak self] in
         self?.togglePlayPause()
     }
 
     private lazy var stopButton = CustomButton(
         title: "Stop",
-        backgroundColor: .systemRed
+        backgroundColor: AppTheme.Color.negativeButton
     ) { [weak self] in
         self?.stopPlayback()
     }
@@ -76,7 +76,7 @@ final class AudioPlayerViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Audio"
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
 
         configureTrackButtons()
         setupUI()
@@ -92,7 +92,7 @@ final class AudioPlayerViewController: UIViewController {
         for index in tracks.indices {
             let button = CustomButton(
                 title: L10n.format("media.track.indexed", index + 1, tracks[index].title),
-                backgroundColor: .systemGray
+                backgroundColor: AppTheme.Color.neutralButton
             ) { [weak self] in
                 self?.selectTrack(at: index)
             }
@@ -196,7 +196,8 @@ final class AudioPlayerViewController: UIViewController {
         playPauseButton.setTitle(player?.isPlaying == true ? L10n.tr("action.pause") : L10n.tr("action.play"), for: .normal)
 
         for (index, button) in trackButtons.enumerated() {
-            button.backgroundColor = index == currentTrackIndex ? .systemBlue : .systemGray
+            button.backgroundColor = index == currentTrackIndex ? AppTheme.Color.primaryButton : AppTheme.Color.neutralButton
+            button.setTitleColor(AppTheme.Color.buttonTitle, for: .normal)
         }
     }
 }

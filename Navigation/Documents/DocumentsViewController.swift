@@ -23,7 +23,7 @@ final class DocumentsViewController: UIViewController {
         let label = UILabel()
         label.text = L10n.tr("documents.empty")
         label.textAlignment = .center
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         label.font = .systemFont(ofSize: 17)
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -46,7 +46,8 @@ final class DocumentsViewController: UIViewController {
         super.viewDidLoad()
 
         title = L10n.tr("nav.documents")
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
 
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             title: L10n.tr("action.add_photo"),
@@ -280,8 +281,8 @@ private final class DocumentTableViewCell: UITableViewCell {
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         imageView.layer.cornerRadius = 8
-        imageView.backgroundColor = .secondarySystemBackground
-        imageView.tintColor = .secondaryLabel
+        imageView.backgroundColor = AppTheme.Color.mutedSurface
+        imageView.tintColor = AppTheme.Color.textSecondary
         imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
     }()
@@ -289,7 +290,7 @@ private final class DocumentTableViewCell: UITableViewCell {
     private let nameLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 16, weight: .medium)
-        label.textColor = .label
+        label.textColor = AppTheme.Color.textPrimary
         label.lineBreakMode = .byTruncatingMiddle
         return label
     }()
@@ -297,7 +298,7 @@ private final class DocumentTableViewCell: UITableViewCell {
     private let detailsLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 13)
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         return label
     }()
 
@@ -315,6 +316,8 @@ private final class DocumentTableViewCell: UITableViewCell {
 
         accessoryType = .none
         selectionStyle = .none
+        backgroundColor = AppTheme.Color.surface
+        contentView.backgroundColor = AppTheme.Color.surface
 
         contentView.addSubview(thumbnailImageView)
         contentView.addSubview(labelsStack)

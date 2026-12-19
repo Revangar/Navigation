@@ -38,17 +38,17 @@ class LogInViewController: UIViewController {
         stack.distribution = .fill
         stack.alignment = .fill
         stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.backgroundColor = .systemGray6
+        stack.backgroundColor = AppTheme.Color.fieldBackground
         stack.layer.cornerRadius = 10
         stack.layer.borderWidth = 0.5
-        stack.layer.borderColor = UIColor.lightGray.cgColor
+        stack.layer.borderColor = AppTheme.Color.border.cgColor
         stack.isLayoutMarginsRelativeArrangement = true
         return stack
     }()
 
     private let separatorView: UIView = {
         let view = UIView()
-        view.backgroundColor = .lightGray
+        view.backgroundColor = AppTheme.Color.separator
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
@@ -60,12 +60,12 @@ class LogInViewController: UIViewController {
         textField.backgroundColor = .clear
         textField.layer.cornerRadius = 0
         textField.font = UIFont.systemFont(ofSize: 16, weight: .regular)
-        textField.textColor = .black
+        textField.textColor = AppTheme.Color.textPrimary
         textField.autocapitalizationType = .none
         textField.autocorrectionType = .no
         textField.keyboardType = .emailAddress
         textField.textContentType = .emailAddress
-        textField.tintColor = .systemBlue
+        textField.tintColor = AppTheme.Color.primary
         textField.translatesAutoresizingMaskIntoConstraints = false
 
         let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 50))
@@ -85,10 +85,10 @@ class LogInViewController: UIViewController {
         textField.backgroundColor = .clear
         textField.layer.cornerRadius = 0
         textField.font = UIFont.systemFont(ofSize: 16, weight: .regular)
-        textField.textColor = .black
+        textField.textColor = AppTheme.Color.textPrimary
         textField.isSecureTextEntry = true
         textField.textContentType = .password
-        textField.tintColor = .systemBlue
+        textField.tintColor = AppTheme.Color.primary
         textField.translatesAutoresizingMaskIntoConstraints = false
 
         let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 50))
@@ -103,11 +103,10 @@ class LogInViewController: UIViewController {
 
     private lazy var logInButton = CustomButton(
         title: L10n.tr("action.login"),
-        titleColor: .white,
-        backgroundColor: .systemBlue,
+        titleColor: AppTheme.Color.buttonTitle,
+        backgroundColor: AppTheme.Color.primaryButton,
         cornerRadius: 10,
         font: .systemFont(ofSize: 16),
-        backgroundImage: UIImage(named: "blue_pixel"),
         clipsToBounds: true
     ) { [weak self] in
         self?.logInButtonTapped()
@@ -115,8 +114,8 @@ class LogInViewController: UIViewController {
 
     private lazy var signUpButton = CustomButton(
         title: L10n.tr("action.signup"),
-        titleColor: .systemBlue,
-        backgroundColor: .systemGray6,
+        titleColor: AppTheme.Color.secondaryButtonTitle,
+        backgroundColor: AppTheme.Color.secondaryButton,
         cornerRadius: 10,
         font: .systemFont(ofSize: 16)
     ) { [weak self] in
@@ -126,6 +125,7 @@ class LogInViewController: UIViewController {
     private let activityIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .medium)
         indicator.hidesWhenStopped = true
+        indicator.color = AppTheme.Color.textSecondary
         indicator.translatesAutoresizingMaskIntoConstraints = false
         return indicator
     }()
@@ -144,6 +144,7 @@ class LogInViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        applyTheme()
         setupConstraints()
         setupKeyboardObservers()
         setupGestures()
@@ -151,6 +152,7 @@ class LogInViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        applyTheme()
         navigationController?.navigationBar.isHidden = true
     }
 
@@ -165,7 +167,9 @@ class LogInViewController: UIViewController {
 
     // MARK: - Setup Methods
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = AppTheme.Color.background
+        scrollView.backgroundColor = .clear
+        contentView.backgroundColor = .clear
 
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
@@ -179,6 +183,43 @@ class LogInViewController: UIViewController {
         textFieldsStackView.addArrangedSubview(emailTextField)
         textFieldsStackView.addArrangedSubview(separatorView)
         textFieldsStackView.addArrangedSubview(passwordTextField)
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    private func applyTheme() {
+        view.backgroundColor = AppTheme.Color.background
+        scrollView.backgroundColor = .clear
+        contentView.backgroundColor = .clear
+        textFieldsStackView.backgroundColor = AppTheme.Color.fieldBackground
+        textFieldsStackView.layer.borderColor = ThemeManager.shared.cgColor(
+            AppTheme.Color.border,
+            for: traitCollection
+        )
+        separatorView.backgroundColor = AppTheme.Color.separator
+        emailTextField.textColor = AppTheme.Color.textPrimary
+        passwordTextField.textColor = AppTheme.Color.textPrimary
+        emailTextField.tintColor = AppTheme.Color.primary
+        passwordTextField.tintColor = AppTheme.Color.primary
+        emailTextField.attributedPlaceholder = makePlaceholder(L10n.tr("auth.email"))
+        passwordTextField.attributedPlaceholder = makePlaceholder(L10n.tr("auth.password"))
+        activityIndicator.color = AppTheme.Color.textSecondary
+        logInButton.backgroundColor = AppTheme.Color.primaryButton
+        logInButton.setTitleColor(AppTheme.Color.buttonTitle, for: .normal)
+        signUpButton.backgroundColor = AppTheme.Color.secondaryButton
+        signUpButton.setTitleColor(AppTheme.Color.secondaryButtonTitle, for: .normal)
+    }
+
+    private func makePlaceholder(_ text: String) -> NSAttributedString {
+        NSAttributedString(
+            string: text,
+            attributes: [.foregroundColor: AppTheme.Color.placeholder]
+        )
     }
 
     private func setupConstraints() {

@@ -44,7 +44,8 @@ final class PostsListViewController: UITableViewController {
         super.viewDidLoad()
 
         title = mode.title
-        tableView.backgroundColor = .systemGroupedBackground
+        tableView.backgroundColor = AppTheme.Color.background
+        tableView.separatorColor = AppTheme.Color.separator
         tableView.separatorStyle = .singleLine
         tableView.register(
             PostTableViewCell.self,
@@ -295,7 +296,7 @@ final class PostsListViewController: UITableViewController {
             ? L10n.tr("favorites.empty")
             : L10n.tr("favorites.no_author")
         label.textAlignment = .center
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         label.numberOfLines = 0
         tableView.backgroundView = label
     }

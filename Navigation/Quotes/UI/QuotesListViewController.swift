@@ -18,6 +18,9 @@ final class QuotesListViewController: UITableViewController {
         super.viewDidLoad()
 
         title = L10n.tr("nav.all_quotes")
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
+        tableView.separatorColor = AppTheme.Color.separator
         tableView.register(
             QuoteTableViewCell.self,
             forCellReuseIdentifier: QuoteTableViewCell.reuseIdentifier
@@ -68,7 +71,7 @@ final class QuotesListViewController: UITableViewController {
             let label = UILabel()
             label.text = L10n.tr("quotes.empty")
             label.textAlignment = .center
-            label.textColor = .secondaryLabel
+            label.textColor = AppTheme.Color.textSecondary
             tableView.backgroundView = label
         } else {
             tableView.backgroundView = nil

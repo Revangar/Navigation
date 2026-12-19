@@ -22,7 +22,7 @@ final class PostViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = post.author
-        view.backgroundColor = .systemYellow
+        view.backgroundColor = AppTheme.Color.background
 
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             title: L10n.tr("nav.info"),

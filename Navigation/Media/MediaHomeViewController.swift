@@ -15,6 +15,7 @@ final class MediaHomeViewController: UIViewController {
         label.text = L10n.tr("nav.media")
         label.font = .systemFont(ofSize: 28, weight: .bold)
         label.textAlignment = .center
+        label.textColor = AppTheme.Color.textPrimary
         return label
     }()
 
@@ -22,7 +23,7 @@ final class MediaHomeViewController: UIViewController {
         let label = UILabel()
         label.text = L10n.tr("media.subtitle")
         label.font = .systemFont(ofSize: 16)
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         label.textAlignment = .center
         label.numberOfLines = 0
         return label
@@ -30,21 +31,21 @@ final class MediaHomeViewController: UIViewController {
 
     private lazy var audioButton = CustomButton(
         title: L10n.tr("action.audio_player"),
-        backgroundColor: .systemBlue
+        backgroundColor: AppTheme.Color.primaryButton
     ) { [weak self] in
         self?.coordinator?.showAudioPlayer()
     }
 
     private lazy var videoButton = CustomButton(
         title: L10n.tr("action.youtube_video"),
-        backgroundColor: .systemRed
+        backgroundColor: AppTheme.Color.negativeButton
     ) { [weak self] in
         self?.coordinator?.showYouTubePlayer()
     }
 
     private lazy var recorderButton = CustomButton(
         title: L10n.tr("action.voice_recording"),
-        backgroundColor: .systemIndigo
+        backgroundColor: AppTheme.Color.accentButton
     ) { [weak self] in
         self?.coordinator?.showAudioRecorder()
     }
@@ -66,7 +67,7 @@ final class MediaHomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Media"
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
         setupUI()
     }
 

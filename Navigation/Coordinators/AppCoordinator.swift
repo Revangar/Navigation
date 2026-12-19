@@ -16,14 +16,26 @@ final class AppCoordinator: Coordinator {
         let postsCoordinator = CoreDataPostsCoordinator(
             repository: CoreDataPostRepository()
         )
-        childCoordinators = [quotesCoordinator, postsCoordinator]
+        let profileNavigationController = UINavigationController()
+        profileNavigationController.tabBarItem = UITabBarItem(
+            title: L10n.tr("nav.profile"),
+            image: UIImage(systemName: "person.crop.circle"),
+            tag: 4
+        )
+        let profileCoordinator = ProfileCoordinator(
+            navigationController: profileNavigationController
+        )
+        childCoordinators = [quotesCoordinator, postsCoordinator, profileCoordinator]
 
         quotesCoordinator.start()
         postsCoordinator.start()
+        profileCoordinator.start()
         // The Feed tab exposes the likes used by the pluralization task.
+        // The Profile tab exposes Login/Profile/Photos so the theme requirements
+        // can be exercised directly from the running application.
         quotesCoordinator.tabBarController.viewControllers =
             (quotesCoordinator.tabBarController.viewControllers ?? []) +
-            [postsCoordinator.feedNavigationController]
+            [postsCoordinator.feedNavigationController, profileNavigationController]
 
         window.rootViewController = quotesCoordinator.tabBarController
         window.makeKeyAndVisible()

@@ -25,14 +25,14 @@ final class PhotosTableViewCell: UITableViewCell {
         let label = UILabel()
         label.text = L10n.tr("nav.photos_short")
         label.font = .systemFont(ofSize: 24, weight: .bold)
-        label.textColor = .black
+        label.textColor = AppTheme.Color.textPrimary
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
     
     private let arrowImageView: UIImageView = {
         let imageView = UIImageView(image: UIImage(systemName: "arrow.right"))
-        imageView.tintColor = .black
+        imageView.tintColor = AppTheme.Color.primary
         imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
     }()
@@ -50,6 +50,8 @@ final class PhotosTableViewCell: UITableViewCell {
     
     private func setupViews() {
         selectionStyle = .none
+        backgroundColor = AppTheme.Color.surface
+        contentView.backgroundColor = AppTheme.Color.surface
         
         contentView.addSubview(titleLabel)
         contentView.addSubview(arrowImageView)

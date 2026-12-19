@@ -10,6 +10,7 @@ final class InfoViewController: UIViewController {
         label.text = L10n.tr("info.todo_loading")
         label.font = .systemFont(ofSize: 17, weight: .semibold)
         label.numberOfLines = 0
+        label.textColor = AppTheme.Color.textPrimary
         return label
     }()
 
@@ -18,6 +19,7 @@ final class InfoViewController: UIViewController {
         label.text = L10n.tr("info.planet_loading")
         label.font = .systemFont(ofSize: 17, weight: .semibold)
         label.numberOfLines = 0
+        label.textColor = AppTheme.Color.textPrimary
         return label
     }()
 
@@ -25,6 +27,7 @@ final class InfoViewController: UIViewController {
         let label = UILabel()
         label.text = L10n.tr("info.residents_loading")
         label.font = .systemFont(ofSize: 18, weight: .bold)
+        label.textColor = AppTheme.Color.textPrimary
         return label
     }()
 
@@ -37,7 +40,7 @@ final class InfoViewController: UIViewController {
 
     private lazy var showAlertButton = CustomButton(
         title: L10n.tr("action.info_alert"),
-        titleColor: .systemBlue,
+        titleColor: AppTheme.Color.primary,
         backgroundColor: .clear,
         cornerRadius: 0
     ) { [weak self] in
@@ -60,7 +63,8 @@ final class InfoViewController: UIViewController {
         super.viewDidLoad()
 
         title = L10n.tr("nav.info")
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
         navigationItem.leftBarButtonItem = UIBarButtonItem(
             title: L10n.tr("action.close"),
             style: .plain,

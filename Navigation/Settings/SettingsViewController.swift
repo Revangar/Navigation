@@ -29,6 +29,10 @@ final class SettingsViewController: UITableViewController {
         super.viewDidLoad()
 
         title = L10n.tr("nav.settings")
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
+        tableView.separatorColor = AppTheme.Color.separator
+        sortingSwitch.onTintColor = AppTheme.Color.primary
         tableView.register(
             UITableViewCell.self,
             forCellReuseIdentifier: "SettingsCell"
@@ -92,6 +96,10 @@ final class SettingsViewController: UITableViewController {
             break
         }
 
+        configuration.textProperties.color = AppTheme.Color.textPrimary
+        configuration.secondaryTextProperties.color = AppTheme.Color.textSecondary
+        cell.backgroundColor = AppTheme.Color.surface
+        cell.contentView.backgroundColor = AppTheme.Color.surface
         cell.contentConfiguration = configuration
         return cell
     }
@@ -123,6 +131,8 @@ final class SettingsViewController: UITableViewController {
         configuration.secondaryText = sortingSwitch.isOn
             ? L10n.tr("settings.az")
             : L10n.tr("settings.za")
+        configuration.textProperties.color = AppTheme.Color.textPrimary
+        configuration.secondaryTextProperties.color = AppTheme.Color.textSecondary
         cell.contentConfiguration = configuration
     }
 }
