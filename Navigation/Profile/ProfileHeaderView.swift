@@ -4,7 +4,7 @@ protocol ProfileHeaderViewDelegate: AnyObject {
     func avatarTapped(sourceView: UIImageView)
 }
 
-final class ProfileHeaderView: UIView {
+final class ProfileHeaderView: UIView, Themeable {
 
     weak var delegate: ProfileHeaderViewDelegate?
 
@@ -14,7 +14,7 @@ final class ProfileHeaderView: UIView {
         imageView.contentMode = .scaleAspectFill
         imageView.layer.masksToBounds = true
         imageView.layer.borderWidth = 3
-        imageView.layer.borderColor = UIColor.white.cgColor
+        imageView.layer.borderColor = AppTheme.Color.avatarBorder.cgColor
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.isUserInteractionEnabled = true
         return imageView
@@ -24,7 +24,7 @@ final class ProfileHeaderView: UIView {
         let label = UILabel()
         label.text = L10n.tr("profile.name")
         label.font = .systemFont(ofSize: 18, weight: .bold)
-        label.textColor = .black
+        label.textColor = AppTheme.Color.textPrimary
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -33,7 +33,7 @@ final class ProfileHeaderView: UIView {
         let label = UILabel()
         label.text = L10n.tr("profile.status_waiting")
         label.font = .systemFont(ofSize: 14, weight: .regular)
-        label.textColor = .gray
+        label.textColor = AppTheme.Color.textSecondary
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -42,11 +42,11 @@ final class ProfileHeaderView: UIView {
         let textField = UITextField()
         textField.placeholder = L10n.tr("profile.set_status_placeholder")
         textField.font = .systemFont(ofSize: 15, weight: .regular)
-        textField.textColor = .black
-        textField.backgroundColor = .white
+        textField.textColor = AppTheme.Color.textPrimary
+        textField.backgroundColor = AppTheme.Color.fieldBackground
         textField.layer.cornerRadius = 12
         textField.layer.borderWidth = 1
-        textField.layer.borderColor = UIColor.black.cgColor
+        textField.layer.borderColor = AppTheme.Color.border.cgColor
         textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: 40))
         textField.leftViewMode = .always
         textField.translatesAutoresizingMaskIntoConstraints = false
@@ -56,14 +56,14 @@ final class ProfileHeaderView: UIView {
     private lazy var actionButton: CustomButton = {
         let button = CustomButton(
             title: L10n.tr("action.set_status"),
-            titleColor: .white,
-            backgroundColor: .systemBlue,
+            titleColor: AppTheme.Color.buttonTitle,
+            backgroundColor: AppTheme.Color.primaryButton,
             cornerRadius: 12
         ) { [weak self] in
             self?.setStatus()
         }
 
-        button.layer.shadowColor = UIColor.black.cgColor
+        button.layer.shadowColor = AppTheme.Color.shadow.cgColor
         button.layer.shadowOffset = CGSize(width: 4, height: 4)
         button.layer.shadowRadius = 4
         button.layer.shadowOpacity = 0.7
@@ -93,7 +93,8 @@ final class ProfileHeaderView: UIView {
 
     // MARK: - Setup
     private func setup() {
-        backgroundColor = .systemGray5
+        backgroundColor = AppTheme.Color.surface
+        applyTheme()
         addSubviews()
         activateConstraints()
 
@@ -160,7 +161,7 @@ final class ProfileHeaderView: UIView {
         } else {
             let size = CGSize(width: 110, height: 110)
             let placeholder = UIGraphicsImageRenderer(size: size).image { context in
-                let colors = [UIColor.systemBlue.cgColor, UIColor.systemPurple.cgColor] as CFArray
+                let colors = [AppTheme.Color.primary.cgColor, AppTheme.Color.accent.cgColor] as CFArray
                 if let gradient = CGGradient(
                     colorsSpace: CGColorSpaceCreateDeviceRGB(),
                     colors: colors,
@@ -204,8 +205,45 @@ final class ProfileHeaderView: UIView {
         avatarImageView.alpha = hidden ? 0 : 1
     }
 
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    func applyTheme() {
+        backgroundColor = AppTheme.Color.surface
+        avatarImageView.layer.borderColor = ThemeManager.shared.cgColor(
+            AppTheme.Color.avatarBorder,
+            for: traitCollection
+        )
+        fullNameLabel.textColor = AppTheme.Color.textPrimary
+        statusLabel.textColor = AppTheme.Color.textSecondary
+        statusTextField.textColor = AppTheme.Color.textPrimary
+        statusTextField.backgroundColor = AppTheme.Color.fieldBackground
+        statusTextField.attributedPlaceholder = NSAttributedString(
+            string: L10n.tr("profile.set_status_placeholder"),
+            attributes: [.foregroundColor: AppTheme.Color.placeholder]
+        )
+        statusTextField.layer.borderColor = ThemeManager.shared.cgColor(
+            AppTheme.Color.border,
+            for: traitCollection
+        )
+        actionButton.backgroundColor = AppTheme.Color.primaryButton
+        actionButton.setTitleColor(AppTheme.Color.buttonTitle, for: .normal)
+        actionButton.layer.shadowColor = ThemeManager.shared.cgColor(
+            AppTheme.Color.shadow,
+            for: traitCollection
+        )
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         avatarImageView.layer.cornerRadius = avatarImageView.bounds.width / 2
+        avatarImageView.layer.borderColor = ThemeManager.shared.cgColor(
+            AppTheme.Color.avatarBorder,
+            for: traitCollection
+        )
     }
 }

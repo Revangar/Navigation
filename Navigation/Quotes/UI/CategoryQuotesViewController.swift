@@ -23,6 +23,9 @@ final class CategoryQuotesViewController: UITableViewController {
         super.viewDidLoad()
 
         title = category == "без категории" ? L10n.tr("quotes.no_category") : category
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
+        tableView.separatorColor = AppTheme.Color.separator
         tableView.register(
             QuoteTableViewCell.self,
             forCellReuseIdentifier: QuoteTableViewCell.reuseIdentifier

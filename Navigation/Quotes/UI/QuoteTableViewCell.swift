@@ -7,7 +7,7 @@ final class QuoteTableViewCell: UITableViewCell {
     private let quoteLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 16)
-        label.textColor = .label
+        label.textColor = AppTheme.Color.textPrimary
         label.numberOfLines = 0
         return label
     }()
@@ -15,7 +15,7 @@ final class QuoteTableViewCell: UITableViewCell {
     private let detailsLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 12)
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         label.numberOfLines = 0
         return label
     }()
@@ -37,6 +37,8 @@ final class QuoteTableViewCell: UITableViewCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
 
         selectionStyle = .none
+        backgroundColor = AppTheme.Color.surface
+        contentView.backgroundColor = AppTheme.Color.surface
         contentView.addSubview(stackView)
 
         NSLayoutConstraint.activate([

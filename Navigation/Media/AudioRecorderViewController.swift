@@ -25,20 +25,20 @@ final class AudioRecorderViewController: UIViewController {
         label.text = L10n.tr("record.ready")
         label.numberOfLines = 0
         label.textAlignment = .center
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         return label
     }()
 
     private lazy var recordButton = CustomButton(
         title: L10n.tr("action.record"),
-        backgroundColor: .systemRed
+        backgroundColor: AppTheme.Color.negativeButton
     ) { [weak self] in
         self?.recordButtonTapped()
     }
 
     private lazy var playbackButton = CustomButton(
         title: L10n.tr("action.playback"),
-        backgroundColor: .systemBlue
+        backgroundColor: AppTheme.Color.primaryButton
     ) { [weak self] in
         self?.playRecording()
     }
@@ -59,8 +59,9 @@ final class AudioRecorderViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Recorder"
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
         setupUI()
+        applyTheme()
         playbackButton.isEnabled = FileManager.default.fileExists(atPath: recordingURL.path)
         playbackButton.alpha = playbackButton.isEnabled ? 1 : 0.45
     }
@@ -69,6 +70,26 @@ final class AudioRecorderViewController: UIViewController {
         super.viewWillDisappear(animated)
         audioRecorder?.stop()
         audioPlayer?.stop()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    private func applyTheme() {
+        view.backgroundColor = AppTheme.Color.background
+        instructionLabel.textColor = AppTheme.Color.textPrimary
+        statusLabel.textColor = AppTheme.Color.textSecondary
+        let isRecording = audioRecorder?.isRecording == true
+        recordButton.backgroundColor = isRecording
+            ? AppTheme.Color.warningButton
+            : AppTheme.Color.negativeButton
+        playbackButton.backgroundColor = AppTheme.Color.primaryButton
+        playbackButton.setTitleColor(AppTheme.Color.buttonTitle, for: .normal)
+        recordButton.setTitleColor(AppTheme.Color.buttonTitle, for: .normal)
     }
 
     private func setupUI() {
@@ -151,7 +172,7 @@ final class AudioRecorderViewController: UIViewController {
             audioRecorder = recorder
 
             recordButton.setTitle(L10n.tr("action.stop_recording"), for: .normal)
-            recordButton.backgroundColor = .systemOrange
+            recordButton.backgroundColor = AppTheme.Color.warningButton
             playbackButton.isEnabled = false
             playbackButton.alpha = 0.45
             statusLabel.text = L10n.tr("record.recording")
@@ -164,7 +185,7 @@ final class AudioRecorderViewController: UIViewController {
         audioRecorder?.stop()
         audioRecorder = nil
         recordButton.setTitle(L10n.tr("action.record"), for: .normal)
-        recordButton.backgroundColor = .systemRed
+        recordButton.backgroundColor = AppTheme.Color.negativeButton
 
         let exists = FileManager.default.fileExists(atPath: recordingURL.path)
         playbackButton.isEnabled = exists

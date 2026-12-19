@@ -20,6 +20,9 @@ final class CategoriesViewController: UITableViewController {
         super.viewDidLoad()
 
         title = L10n.tr("nav.categories")
+        view.backgroundColor = AppTheme.Color.background
+        tableView.backgroundColor = AppTheme.Color.background
+        tableView.separatorColor = AppTheme.Color.separator
         tableView.register(
             UITableViewCell.self,
             forCellReuseIdentifier: "CategoryCell"
@@ -80,7 +83,7 @@ final class CategoriesViewController: UITableViewController {
             label.text = L10n.tr("quotes.empty_categories")
             label.textAlignment = .center
             label.numberOfLines = 0
-            label.textColor = .secondaryLabel
+            label.textColor = AppTheme.Color.textSecondary
             tableView.backgroundView = label
         } else {
             tableView.backgroundView = nil

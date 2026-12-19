@@ -37,7 +37,7 @@ final class FeedViewController: UIViewController {
         label.text = L10n.tr("feed.elapsed_zero")
         label.textAlignment = .center
         label.font = .monospacedDigitSystemFont(ofSize: 17, weight: .semibold)
-        label.textColor = .label
+        label.textColor = AppTheme.Color.textPrimary
         return label
     }()
 
@@ -47,14 +47,14 @@ final class FeedViewController: UIViewController {
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 15, weight: .medium)
-        label.textColor = .systemOrange
+        label.textColor = AppTheme.Color.warning
         label.isHidden = true
         return label
     }()
 
     private lazy var firstPostButton = CustomButton(
         title: L10n.tr("action.first_post"),
-        backgroundColor: .systemBlue,
+        backgroundColor: AppTheme.Color.primaryButton,
         cornerRadius: 8
     ) { [weak self] in
         self?.openPost(at: 0)
@@ -62,7 +62,7 @@ final class FeedViewController: UIViewController {
 
     private lazy var secondPostButton = CustomButton(
         title: L10n.tr("action.second_post"),
-        backgroundColor: .systemGreen,
+        backgroundColor: AppTheme.Color.positiveButton,
         cornerRadius: 8
     ) { [weak self] in
         self?.openPost(at: 1)
@@ -75,13 +75,16 @@ final class FeedViewController: UIViewController {
         textField.autocapitalizationType = .none
         textField.autocorrectionType = .no
         textField.clearButtonMode = .whileEditing
+        textField.backgroundColor = AppTheme.Color.fieldBackground
+        textField.textColor = AppTheme.Color.textPrimary
+        textField.tintColor = AppTheme.Color.primary
         textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
     }()
 
     private lazy var checkGuessButton = CustomButton(
         title: L10n.tr("action.check_word"),
-        backgroundColor: .systemIndigo
+        backgroundColor: AppTheme.Color.accentButton
     ) { [weak self] in
         self?.viewModel.checkGuess(self?.guessTextField.text)
     }
@@ -108,13 +111,14 @@ final class FeedViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
         title = "Feed"
 
         setupUI()
         setupConstraints()
         bindViewModel()
         render(viewModel.state)
+        applyTheme()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -129,6 +133,29 @@ final class FeedViewController: UIViewController {
 
     deinit {
         stopFeedTimer()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    private func applyTheme() {
+        view.backgroundColor = AppTheme.Color.background
+        sessionTimerLabel.textColor = AppTheme.Color.textPrimary
+        breakReminderLabel.textColor = AppTheme.Color.warning
+        guessTextField.backgroundColor = AppTheme.Color.fieldBackground
+        guessTextField.textColor = AppTheme.Color.textPrimary
+        guessTextField.tintColor = AppTheme.Color.primary
+        guessTextField.attributedPlaceholder = NSAttributedString(
+            string: L10n.tr("feed.secret_placeholder"),
+            attributes: [.foregroundColor: AppTheme.Color.placeholder]
+        )
+        firstPostButton.backgroundColor = AppTheme.Color.primaryButton
+        secondPostButton.backgroundColor = AppTheme.Color.positiveButton
+        checkGuessButton.backgroundColor = AppTheme.Color.accentButton
     }
 
     // MARK: - Setup
@@ -210,16 +237,16 @@ final class FeedViewController: UIViewController {
         switch state {
         case .idle:
             resultLabel.text = L10n.tr("feed.enter_for_check")
-            resultLabel.textColor = .secondaryLabel
+            resultLabel.textColor = AppTheme.Color.textSecondary
         case .empty:
             resultLabel.text = L10n.tr("feed.enter_word")
-            resultLabel.textColor = .secondaryLabel
+            resultLabel.textColor = AppTheme.Color.textSecondary
         case .correct:
             resultLabel.text = L10n.tr("feed.correct")
-            resultLabel.textColor = .systemGreen
+            resultLabel.textColor = AppTheme.Color.positive
         case .incorrect:
             resultLabel.text = L10n.tr("feed.incorrect")
-            resultLabel.textColor = .systemRed
+            resultLabel.textColor = AppTheme.Color.negative
         }
     }
 

@@ -32,7 +32,7 @@ final class PhotosViewController: UIViewController {
         layout.minimumLineSpacing = 8
 
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
-        collectionView.backgroundColor = .systemBackground
+        collectionView.backgroundColor = AppTheme.Color.background
         collectionView.translatesAutoresizingMaskIntoConstraints = false
         collectionView.dataSource = self
         collectionView.delegate = self
@@ -49,8 +49,10 @@ final class PhotosViewController: UIViewController {
 
         title = L10n.tr("nav.photos")
         photos = sourcePhotos
+        view.backgroundColor = AppTheme.Color.background
         setupCollectionView()
         runBenchmarks()
+        applyTheme()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -61,6 +63,18 @@ final class PhotosViewController: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    private func applyTheme() {
+        view.backgroundColor = AppTheme.Color.background
+        collectionView.backgroundColor = AppTheme.Color.background
     }
 
     // MARK: - Setup

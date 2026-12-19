@@ -23,6 +23,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         let window = UIWindow(windowScene: windowScene)
         self.window = window
+        ThemeManager.shared.applyTheme(to: window)
 
         let coordinator = AppCoordinator(window: window)
         appCoordinator = coordinator

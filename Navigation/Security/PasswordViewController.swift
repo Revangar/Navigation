@@ -39,7 +39,7 @@ final class PasswordViewController: UIViewController {
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 17)
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -53,6 +53,9 @@ final class PasswordViewController: UIViewController {
         textField.autocapitalizationType = .none
         textField.autocorrectionType = .no
         textField.returnKeyType = .done
+        textField.backgroundColor = AppTheme.Color.fieldBackground
+        textField.textColor = AppTheme.Color.textPrimary
+        textField.tintColor = AppTheme.Color.primary
         textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
     }()
@@ -61,6 +64,8 @@ final class PasswordViewController: UIViewController {
         var configuration = UIButton.Configuration.filled()
         configuration.title = mode.initialButtonTitle
         configuration.cornerStyle = .medium
+        configuration.baseBackgroundColor = AppTheme.Color.primaryButton
+        configuration.baseForegroundColor = AppTheme.Color.buttonTitle
 
         let button = UIButton(configuration: configuration)
         button.addTarget(
@@ -91,7 +96,7 @@ final class PasswordViewController: UIViewController {
         super.viewDidLoad()
 
         title = mode.title
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
 
         passwordTextField.delegate = self
 
@@ -143,11 +148,35 @@ final class PasswordViewController: UIViewController {
         ])
 
         resetState()
+        applyTheme()
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         passwordTextField.becomeFirstResponder()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    private func applyTheme() {
+        view.backgroundColor = AppTheme.Color.background
+        instructionLabel.textColor = AppTheme.Color.textSecondary
+        passwordTextField.backgroundColor = AppTheme.Color.fieldBackground
+        passwordTextField.textColor = AppTheme.Color.textPrimary
+        passwordTextField.tintColor = AppTheme.Color.primary
+        passwordTextField.attributedPlaceholder = NSAttributedString(
+            string: L10n.tr("auth.password.ru"),
+            attributes: [.foregroundColor: AppTheme.Color.placeholder]
+        )
+        var configuration = actionButton.configuration
+        configuration?.baseBackgroundColor = AppTheme.Color.primaryButton
+        configuration?.baseForegroundColor = AppTheme.Color.buttonTitle
+        actionButton.configuration = configuration
     }
 
     @objc private func actionButtonTapped() {

@@ -12,6 +12,7 @@ final class RandomQuoteViewController: UIViewController {
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 20, weight: .medium)
+        label.textColor = AppTheme.Color.textPrimary
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -21,7 +22,7 @@ final class RandomQuoteViewController: UIViewController {
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 14)
-        label.textColor = .secondaryLabel
+        label.textColor = AppTheme.Color.textSecondary
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -38,6 +39,7 @@ final class RandomQuoteViewController: UIViewController {
     private let activityIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .medium)
         indicator.hidesWhenStopped = true
+        indicator.color = AppTheme.Color.textSecondary
         indicator.translatesAutoresizingMaskIntoConstraints = false
         return indicator
     }()
@@ -46,6 +48,8 @@ final class RandomQuoteViewController: UIViewController {
         var configuration = UIButton.Configuration.filled()
         configuration.title = L10n.tr("action.load")
         configuration.cornerStyle = .medium
+        configuration.baseBackgroundColor = AppTheme.Color.primaryButton
+        configuration.baseForegroundColor = AppTheme.Color.buttonTitle
 
         let button = UIButton(configuration: configuration)
         button.addTarget(
@@ -74,13 +78,15 @@ final class RandomQuoteViewController: UIViewController {
         super.viewDidLoad()
 
         title = L10n.tr("nav.random")
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppTheme.Color.background
 
         view.addSubview(quoteLabel)
         view.addSubview(categoryLabel)
         view.addSubview(statusLabel)
         view.addSubview(activityIndicator)
         view.addSubview(loadButton)
+
+        applyTheme()
 
         NSLayoutConstraint.activate([
             quoteLabel.centerYAnchor.constraint(
@@ -146,6 +152,24 @@ final class RandomQuoteViewController: UIViewController {
         ])
     }
 
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) == true {
+            applyTheme()
+        }
+    }
+
+    private func applyTheme() {
+        view.backgroundColor = AppTheme.Color.background
+        quoteLabel.textColor = AppTheme.Color.textPrimary
+        categoryLabel.textColor = AppTheme.Color.textSecondary
+        activityIndicator.color = AppTheme.Color.textSecondary
+        var configuration = loadButton.configuration
+        configuration?.baseBackgroundColor = AppTheme.Color.primaryButton
+        configuration?.baseForegroundColor = AppTheme.Color.buttonTitle
+        loadButton.configuration = configuration
+    }
+
     deinit {
         loadTask?.cancel()
     }
@@ -178,11 +202,11 @@ final class RandomQuoteViewController: UIViewController {
                 switch saveResult {
                 case .saved:
                     self.statusLabel.text = L10n.tr("quotes.saved")
-                    self.statusLabel.textColor = .systemGreen
+                    self.statusLabel.textColor = AppTheme.Color.positive
 
                 case .duplicate:
                     self.statusLabel.text = L10n.tr("quotes.duplicate")
-                    self.statusLabel.textColor = .systemOrange
+                    self.statusLabel.textColor = AppTheme.Color.warning
                 }
             } catch is CancellationError {
                 self?.loadTask = nil
@@ -191,7 +215,7 @@ final class RandomQuoteViewController: UIViewController {
                 self?.loadTask = nil
                 self?.setLoading(false)
                 self?.statusLabel.text = error.localizedDescription
-                self?.statusLabel.textColor = .systemRed
+                self?.statusLabel.textColor = AppTheme.Color.negative
             }
         }
     }
