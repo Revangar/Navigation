@@ -17,7 +17,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             appConfiguration = configuration
 
             if let url = configuration.url {
-                NetworkService.request(url: url) { _ in }
+                NetworkService().request(url: url) { _ in }
             }
         }
 

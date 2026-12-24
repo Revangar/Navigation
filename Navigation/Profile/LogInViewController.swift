@@ -7,7 +7,7 @@ protocol LogInViewControllerCoordinator: AnyObject {
 class LogInViewController: UIViewController {
 
     // MARK: - Dependencies
-    private weak var delegate: LoginViewControllerDelegate?
+    private let viewModel: LoginViewModel
     weak var coordinator: LogInViewControllerCoordinator?
 
     // MARK: - UI Elements
@@ -131,8 +131,8 @@ class LogInViewController: UIViewController {
     }()
 
     // MARK: - Initialization
-    init(delegate: LoginViewControllerDelegate) {
-        self.delegate = delegate
+    init(viewModel: LoginViewModel) {
+        self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -148,6 +148,8 @@ class LogInViewController: UIViewController {
         setupConstraints()
         setupKeyboardObservers()
         setupGestures()
+        bindViewModel()
+        render(viewModel.state)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -286,79 +288,35 @@ class LogInViewController: UIViewController {
 
     // MARK: - Actions
     private func logInButtonTapped() {
-        do {
-            let credentials = try validatedCredentials()
-            guard let delegate else {
-                throw NavigationError.authenticationUnavailable
-            }
-
-            setAuthenticationInProgress(true)
-
-            delegate.checkCredentials(
-                email: credentials.email,
-                password: credentials.password
-            ) { [weak self] result in
-                self?.handleAuthenticationResult(result, email: credentials.email)
-            }
-        } catch {
-            showLoginError(error)
-        }
+        viewModel.logIn(email: emailTextField.text, password: passwordTextField.text)
     }
 
     private func signUpButtonTapped() {
-        do {
-            let credentials = try validatedCredentials()
-            guard let delegate else {
-                throw NavigationError.authenticationUnavailable
-            }
+        viewModel.signUp(email: emailTextField.text, password: passwordTextField.text)
+    }
 
+    // MARK: - Binding
+    private func bindViewModel() {
+        viewModel.onStateChanged = { [weak self] state in
+            DispatchQueue.main.async {
+                self?.render(state)
+            }
+        }
+    }
+
+    private func render(_ state: LoginViewModel.State) {
+        switch state {
+        case .idle:
+            break
+        case .loading:
             setAuthenticationInProgress(true)
-
-            delegate.signUp(
-                email: credentials.email,
-                password: credentials.password
-            ) { [weak self] result in
-                self?.handleAuthenticationResult(result, email: credentials.email)
-            }
-        } catch {
-            showLoginError(error)
-        }
-    }
-
-    private func validatedCredentials() throws -> (email: String, password: String) {
-        let email = (emailTextField.text ?? "")
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        let password = (passwordTextField.text ?? "")
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-        guard !email.isEmpty else {
-            throw NavigationError.emptyLogin
-        }
-
-        guard !password.isEmpty else {
-            throw NavigationError.emptyPassword
-        }
-
-        return (email, password)
-    }
-
-    private func handleAuthenticationResult(
-        _ result: Result<Void, Error>,
-        email: String
-    ) {
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-
-            self.setAuthenticationInProgress(false)
-
-            switch result {
-            case .success:
-                self.view.endEditing(true)
-                self.coordinator?.showProfile(email: email)
-
-            case .failure(let error):
-                self.showLoginError(error)
-            }
+        case .success(let email):
+            setAuthenticationInProgress(false)
+            view.endEditing(true)
+            coordinator?.showProfile(email: email)
+        case .failure(let message):
+            setAuthenticationInProgress(false)
+            showLoginError(message)
         }
     }
 
@@ -378,10 +336,10 @@ class LogInViewController: UIViewController {
         }
     }
 
-    private func showLoginError(_ error: Error) {
+    private func showLoginError(_ message: String) {
         let alert = UIAlertController(
             title: L10n.tr("auth.error"),
-            message: error.localizedDescription,
+            message: message,
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: L10n.tr("action.ok"), style: .default))
