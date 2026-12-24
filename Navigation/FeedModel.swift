@@ -1,7 +1,12 @@
 import Foundation
 import StorageService
 
-final class FeedModel {
+protocol FeedModelProtocol {
+    func check(word: String) -> Bool
+    func post(at index: Int) -> Result<Post, NavigationError>
+}
+
+final class FeedModel: FeedModelProtocol {
 
     private let secretWord: String
     private let posts: [Post]

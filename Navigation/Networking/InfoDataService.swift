@@ -12,8 +12,13 @@ enum InfoDataServiceError: LocalizedError {
 }
 
 struct InfoDataService {
+    private let networkService: NetworkService
     private let todoURLString = "https://jsonplaceholder.typicode.com/todos/1"
     private let planetURLString = "https://swapi.info/api/planets/1"
+
+    init(networkService: NetworkService = NetworkService()) {
+        self.networkService = networkService
+    }
 
     func loadTodo(completion: @escaping (Result<Todo, Error>) -> Void) {
         guard let url = URL(string: todoURLString) else {
@@ -21,7 +26,7 @@ struct InfoDataService {
             return
         }
 
-        NetworkService.request(url: url) { result in
+        networkService.request(url: url) { result in
             switch result {
             case .success(let data):
                 do {
@@ -44,7 +49,7 @@ struct InfoDataService {
             return
         }
 
-        NetworkService.request(url: url) { result in
+        networkService.request(url: url) { result in
             switch result {
             case .success(let data):
                 do {
@@ -85,7 +90,7 @@ struct InfoDataService {
         for (index, url) in urls.enumerated() {
             group.enter()
 
-            NetworkService.request(url: url) { result in
+            networkService.request(url: url) { result in
                 defer { group.leave() }
 
                 switch result {

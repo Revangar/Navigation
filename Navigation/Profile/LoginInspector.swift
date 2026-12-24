@@ -1,4 +1,4 @@
-final class LoginInspector: LoginViewControllerDelegate {
+final class LoginInspector: LoginServiceProtocol {
 
     private let checkerService: CheckerServiceProtocol
 

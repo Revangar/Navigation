@@ -1,6 +1,6 @@
 import Foundation
 
-enum NetworkServiceError: LocalizedError {
+enum NetworkServiceError: LocalizedError, Equatable {
     case invalidResponse
     case invalidStatusCode(Int)
     case emptyData
@@ -18,13 +18,19 @@ enum NetworkServiceError: LocalizedError {
 }
 
 struct NetworkService {
-    static func request(
+    private let session: NetworkSessionProtocol
+
+    init(session: NetworkSessionProtocol = URLSessionNetworkSession()) {
+        self.session = session
+    }
+
+    func request(
         url: URL,
         completion: @escaping (Result<Data, Error>) -> Void
     ) {
         print("[NetworkService] Request URL: \(url.absoluteString)")
 
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+        session.request(url: url) { data, response, error in
             if let error {
                 let nsError = error as NSError
                 print("[NetworkService] Error: \(error.localizedDescription)")
@@ -63,7 +69,5 @@ struct NetworkService {
 
             completion(.success(data))
         }
-
-        task.resume()
     }
 }

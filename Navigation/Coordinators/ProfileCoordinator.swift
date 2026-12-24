@@ -20,7 +20,8 @@ final class ProfileCoordinator: Coordinator {
         let inspector = loginFactory.makeLoginInspector()
         loginInspector = inspector
 
-        let viewController = LogInViewController(delegate: inspector)
+        let viewModel = LoginViewModel(service: inspector)
+        let viewController = LogInViewController(viewModel: viewModel)
         viewController.coordinator = self
 
         navigationController.setViewControllers([viewController], animated: false)

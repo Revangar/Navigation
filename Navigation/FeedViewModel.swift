@@ -3,14 +3,14 @@ import StorageService
 
 final class FeedViewModel {
 
-    enum GuessState {
+    enum GuessState: Equatable {
         case idle
         case empty
         case correct
         case incorrect
     }
 
-    private let model: FeedModel
+    private let model: FeedModelProtocol
 
     private(set) var state: GuessState = .idle {
         didSet {
@@ -20,7 +20,7 @@ final class FeedViewModel {
 
     var onStateChanged: ((GuessState) -> Void)?
 
-    init(model: FeedModel) {
+    init(model: FeedModelProtocol) {
         self.model = model
     }
 

@@ -1,4 +1,4 @@
-protocol LoginViewControllerDelegate: AnyObject {
+protocol LoginServiceProtocol: AnyObject {
     func checkCredentials(
         email: String,
         password: String,
